@@ -7,7 +7,7 @@
         "expect": [
           {
             "method": "sendMessage",
-            "payload": { "text": "👋 Welcome! Tap a button below to get started." }
+            "payload": { "text": "Log an expense as -250 coffee or income as +5000 salary.\n\nUse the buttons for a guided entry, your last 7 days, or settings." }
           }
         ]
       }

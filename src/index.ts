@@ -8,9 +8,12 @@ async function main() {
     process.exit(1);
   }
   const bot = await buildBot(token);
-  // Publish the "/" command list to Telegram (discoverability). A button-first
-  // bot exposes only /start + /help; everything else is reached via menu buttons.
-  await setDefaultCommands(bot);
+  // The button menu is primary. These two commands remain useful shortcuts for
+  // users who are already typing an amount or want a compact summary.
+  await setDefaultCommands(bot, [
+    { command: "add", description: "Create a guided entry" },
+    { command: "summary", description: "Last 7 days" },
+  ]);
   bot.start();
 }
 

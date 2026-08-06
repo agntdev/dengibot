@@ -1,0 +1,15 @@
+[
+  {
+    "name": "settings changes summary currency",
+    "steps": [
+      {
+        "send": { "callback": "finance:settings" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Currency: RUB.\nSheet exports use the destination configured by the owner." } }]
+      },
+      {
+        "send": { "callback": "finance:currency:USD" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Currency set to USD." } }]
+      }
+    ]
+  }
+]
