@@ -1,19 +1,36 @@
 [
   {
-    "name": "/add",
+    "name": "guided manual add",
     "steps": [
       {
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "Open guided form for manual entry creation"
+              "text": "Choose the type, then send the amount."
             }
           }
         ],
         "send": {
           "text": "/add"
         }
+      }
+      ,
+      {
+        "send": { "callback": "finance:type:expense" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Send the amount, for example 250." } }]
+      },
+      {
+        "send": { "text": "250" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Add a note or tag, for example coffee #work." } }]
+      },
+      {
+        "send": { "text": "coffee" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Choose a category. Suggested: Food." } }]
+      },
+      {
+        "send": { "callback": "finance:category:Food" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Expense saved in Food.\n\nSheet sync isn't set up yet. Your entry is saved here." } }]
       }
     ]
   }

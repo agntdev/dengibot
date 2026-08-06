@@ -6,7 +6,11 @@ import type { StorageAdapter } from "grammy";
 // bot grows. Durable domain data must NOT live here — use the toolkit's
 // persistent storage (see AGENTS.md).
 export interface Session {
-  // example: step?: "awaiting_amount";
+  step?: "amount" | "note" | "category";
+  draft?: { amount: number; note?: string; tags?: string[] };
+  // This is only a Node/harness fallback. Worker deployments keep finance
+  // records in the durable object store (see finance.ts).
+  financeFallback?: unknown;
 }
 
 export type Ctx = BotContext<Session>;

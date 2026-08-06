@@ -1,19 +1,18 @@
 [
   {
-    "name": "Edit category",
+    "name": "quick add and category correction",
     "steps": [
       {
-        "expect": [
-          {
-            "method": "sendMessage",
-            "payload": {
-              "text": "Correct category suggestion for last entry"
-            }
-          }
-        ],
-        "send": {
-          "callback": "entry:edit_category"
-        }
+        "send": { "text": "-250 coffee" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Expense saved in Food.\n\nSheet sync isn't set up yet. Your entry is saved here." } }]
+      },
+      {
+        "send": { "callback": "entry:edit_category" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Choose the correct category." } }]
+      },
+      {
+        "send": { "callback": "entry:set_category:Transport" },
+        "expect": [{ "method": "editMessageText", "payload": { "text": "Category updated to Transport." } }]
       }
     ]
   }

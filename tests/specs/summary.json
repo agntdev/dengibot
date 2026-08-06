@@ -1,19 +1,14 @@
 [
   {
-    "name": "/summary",
+    "name": "summary formats a user's currency",
     "steps": [
       {
-        "expect": [
-          {
-            "method": "sendMessage",
-            "payload": {
-              "text": "Show financial summary for last 7 days"
-            }
-          }
-        ],
-        "send": {
-          "text": "/summary"
-        }
+        "send": { "text": "+5000 salary" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Income saved in Salary.\n\nSheet sync isn't set up yet. Your entry is saved here." } }]
+      },
+      {
+        "send": { "text": "/summary" },
+        "expect": [{ "method": "sendMessage", "payload": { "text": "Last 7 days: 5 000,00 ₽\nSalary: 5 000,00 ₽" } }]
       }
     ]
   }
