@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Edit category",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "Correct category suggestion for last entry"
+            }
+          }
+        ],
+        "send": {
+          "callback": "entry:edit_category"
+        }
+      }
+    ]
+  }
+]
